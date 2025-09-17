@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolicyPilot - FAQ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="project.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+        }
+        .header-bg {
+            background-color: #17aa79;
+        }
+        .header-title {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .header-title:hover {
+            color: #d1f7e3 !important;
+        }
+        .faq-accordion .accordion-item {
+            border: 1px solid rgba(0, 0, 0, .125);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        .faq-accordion .accordion-button {
+            font-weight: bold;
+            color: #212529;
+            text-align: left;
+            background-color: #e9ecef;
+            border-bottom: 1px solid rgba(0, 0, 0, .125);
+        }
+        .faq-accordion .accordion-body {
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-bg py-3 text-white text-center shadow-sm">
+        <h1 class="my-0 header-title" onclick="home()">POLICY PILOT</h1>
+    </header>
+
+    <main class="container py-5">
+        <h1 class="text-center mb-5">Frequently Asked Questions</h1>
+        <div class="accordion faq-accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        What is an insurance management system?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        An insurance management system is a software application designed to help insurance companies manage their policies, claims, and customer information efficiently.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        What types of insurance can be managed using an insurance management system?
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        An insurance management system can be used to manage various types of insurance, including Life insurance, Health insurance and Home insurance.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        How does the insurance management system benefit insurance companies?
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        The system streamlines various processes such as policy issuance, premium calculations, claims processing, and customer service, leading to improved operational efficiency and customer satisfaction.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFour">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        Is the insurance management system secure?
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes, the system employs robust security measures to protect sensitive data such as customer information, policy details, and financial transactions.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingFive">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                        How secure is an insurance management system in protecting sensitive customer data?
+                    </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Security is a top priority for insurance management system providers and they employ robust measures such as data encryption, access controls and regular security audits to ensure the protection of sensitive customer data.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="project.js"></script>
+    <script>
+        // Optional: you can keep your home function here if not in project.js
+        function home() {
+            window.location.href = "dashboard.php";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+/* style.css */
+/* Modal overlay */
+.modal {
+  display: none;              
+  position: fixed;            
+  z-index: 9999;              
+  left: 0;
+  top: 0;
+  width: 100%;                
+  height: 100%;               
+  background: rgba(0, 0, 0, 0.5); /* semi-transparent dark overlay */
+}
+
+/* Modal content */
+.modal-dialog {
+  margin: 10% auto;           
+  background: #fff;            /* solid white background */
+  padding: 20px;
+  width: 400px;                
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Ensure header/body/footer are opaque */
+.modal-header, .modal-body, .modal-footer {
+  background: #fff;
+}
+
+/* Buttons inside modal */
+.btn-primary {
+  color: #fff;
+  background-color: #007bff;   /* solid blue background */
+  border-color: #007bff;
+}
+
+
+th{
+    color: white;
+}
+.bg-light {
+    background-color: #6b8eb5!important;
+}
+.navbar-light .navbar-brand {
+    color: rgb(0 0 0 / 90%);
+
+   
+}
+a {
+    color: #f5faff;
+    text-shadow: #151515;
+    background-color: transparent;
+}
+.btn-primary {
+    color: #fff;
+    background-color: #007bff00;
+    border-color: #0000002b;
+}
+.btn-primary {
+    color: #050505;
+    background-color: #007bff00;
+    border-color: #000000;
+}

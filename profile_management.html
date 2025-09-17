@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Management - Policy Pilot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .header-bg {
+            background-color: #17aa79;
+        }
+        .header-title {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .header-title:hover {
+            color: #d1f7e3 !important;
+        }
+        .profile-card {
+            border-radius: 1rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        }
+        .btn-update {
+            background-color: #17aa79;
+            border-color: #17aa79;
+            transition: all 0.3s ease;
+        }
+        .btn-update:hover {
+            background-color: #138c64;
+            border-color: #138c64;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header class="header-bg py-3 text-white text-center shadow-sm">
+        <h1 class="my-0 header-title" onclick="home()">POLICY PILOT</h1>
+    </header>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card profile-card p-4">
+                    <h2 class="card-title text-center mb-4">Profile Management</h2>
+                    <form id="profile-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" id="name" name="name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select id="gender" name="gender" class="form-select" required>
+                                    <option selected disabled value="">Choose...</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="age" class="form-label">Age</label>
+                            <input type="number" id="age" name="age" class="form-control" required>
+                        </div>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button type="button" class="btn btn-secondary me-md-2" onclick="cancelUpdate()">Cancel</button>
+                            <button type="submit" class="btn btn-update text-white">Update Information</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmationModalLabel">Profile Updated Successfully!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Your profile information has been updated.
+                        <br>
+                        Your ID: <span id="profile-id" class="fw-bold"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center mt-5 py-3">
+        <p>&copy; PolicyPilot. All rights reserved. 2024 Thank you.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#profile-form').on('submit', function(event) {
+                event.preventDefault(); // Prevent default form submission
+
+                $.ajax({
+                    url: 'profile.php', // URL of your PHP script
+                    type: 'POST',
+                    data: $(this).serialize(), // Serialize the form data
+                    success: function(response) {
+                        $('#profile-id').text(response);
+                        var myModal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+                        myModal.show();
+                    },
+                    error: function() {
+                        alert('Error submitting the form.');
+                    }
+                });
+            });
+        });
+        
+        function home() {
+            window.location.href = 'dashboard.php';
+        }
+        
+        function cancelUpdate() {
+            // This function can redirect the user or clear the form
+            window.location.href = 'dashboard.php';
+        }
+    </script>
+</body>
+</html>

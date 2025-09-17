@@ -1,0 +1,10 @@
+.card-img-top {
+    /* Sets a consistent height for all images */
+    height: 350px; 
+    
+    /* This is the key property! It crops the image to fill the container while maintaining its aspect ratio. */
+    object-fit: cover; 
+    
+    /* Ensures the image takes up the full width of the card. */
+    width: 90%; 
+}
